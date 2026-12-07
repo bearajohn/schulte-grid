@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="Apple 简约毛玻璃风格的舒尔特方格专注力训练网页游戏，支持 9、16、25、36 四种模式，适配手机、平板与电脑浏览器。" />
+  <meta name="theme-color" id="themeColorMeta" content="#eef2f8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="舒尔特方格" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>舒尔特方格 · Schulte Grid</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Apple-style soft mesh background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar glass-panel">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="brand-text">
+          <h1>舒尔特方格</h1>
+          <span class="brand-sub">Schulte Grid</span>
+        </div>
+      </div>
+
+      <!-- Mode Segmented Control -->
+      <nav class="segmented-control" role="tablist" aria-label="方格模式选择">
+        <div class="segmented-indicator" id="modeIndicator" aria-hidden="true"></div>
+        <button class="seg-btn" role="tab" data-mode="9" aria-selected="false">
+          <span class="seg-num">9</span>
+          <span class="seg-grid">3×3</span>
+        </button>
+        <button class="seg-btn" role="tab" data-mode="16" aria-selected="false">
+          <span class="seg-num">16</span>
+          <span class="seg-grid">4×4</span>
+        </button>
+        <button class="seg-btn is-active" role="tab" data-mode="25" aria-selected="true">
+          <span class="seg-num">25</span>
+          <span class="seg-grid">5×5</span>
+        </button>
+        <button class="seg-btn" role="tab" data-mode="36" aria-selected="false">
+          <span class="seg-num">36</span>
+          <span class="seg-grid">6×6</span>
+        </button>
+      </nav>
+
+      <!-- Utility Icon Buttons -->
+      <div class="top-actions">
+        <button class="icon-btn" id="soundToggle" type="button" aria-label="切换音效" title="音效开关">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="22" y1="9" x2="16" y2="15"></line>
+            <line x1="16" y1="9" x2="22" y2="15"></line>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色主题" title="切换深浅色">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Stage: Board + Side Timer Panel -->
+    <main class="main-stage">
+      <!-- Square Board Container -->
+      <section class="board-stage glass-panel" aria-label="舒尔特数字方格区">
+        <div class="grid-wrapper">
+          <div id="schulteGrid" class="schulte-grid mode-25" role="grid" aria-label="数字方格"></div>
+
+          <!-- Idle / Start Overlay -->
+          <div id="idleOverlay" class="board-overlay is-visible">
+            <button id="centerStartBtn" class="center-start-btn glass-pill" type="button">
+              <span class="play-triangle" aria-hidden="true"></span>
+              <span>开始专注</span>
+            </button>
+            <p class="overlay-hint">按顺序点击 1 至 <span id="hintMaxNum">25</span></p>
+          </div>
+
+          <!-- 3-2-1 Countdown Overlay -->
+          <div id="countdownOverlay" class="board-overlay countdown-overlay" aria-live="assertive">
+            <div class="countdown-ring glass-pill">
+              <span id="countdownValue" class="countdown-number">3</span>
+            </div>
+            <p class="countdown-caption">准备开始</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Side HUD Panel (On mobile/tablet portrait: HUD card lifts above grid, History stays below) -->
+      <aside class="side-panel" aria-label="计时与成绩面板">
+        <!-- Timer Card -->
+        <div class="hud-card glass-panel">
+          <div class="hud-header">
+            <span class="hud-label">用时</span>
+            <span class="status-pill" id="statusPill">
+              <span class="status-dot"></span>
+              <span id="statusText">就绪</span>
+            </span>
+          </div>
+
+          <div class="timer-readout" aria-live="off">
+            <span id="timerDisplay" class="timer-digits">00.00</span>
+            <span class="timer-unit">s</span>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-item">
+              <span class="stat-label">最佳纪录</span>
+              <span id="bestDisplay" class="stat-value">--</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-label">失误次数</span>
+              <span id="mistakeDisplay" class="stat-value">0</span>
+            </div>
+          </div>
+
+          <div class="control-buttons">
+            <button id="primaryActionBtn" class="primary-btn" type="button">
+              开始挑战
+            </button>
+          </div>
+          <p class="shortcut-hint">按 <kbd>Space</kbd> 快速开始或重来</p>
+        </div>
+
+        <!-- Recent History Card -->
+        <div class="history-card glass-panel">
+          <div class="history-header">
+            <span class="hud-label">近期记录 · <span id="historyModeLabel">5×5</span></span>
+            <button id="clearHistoryBtn" class="text-btn" type="button" title="清空当前模式记录">清空</button>
+          </div>
+          <ul id="historyList" class="history-list" aria-label="近期成绩列表">
+            <li class="history-empty">暂无记录，完成一局后将自动保存</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Completion Result Modal -->
+  <div id="resultModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resultTitle" aria-hidden="true">
+    <div class="result-card glass-panel">
+      <div class="result-badge-row">
+        <span id="newRecordBadge" class="record-badge" hidden>
+          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+          </svg>
+          新纪录
+        </span>
+        <span id="resultModeTag" class="mode-tag">25格 · 5×5</span>
+      </div>
+
+      <h2 id="resultTitle" class="result-title">挑战完成</h2>
+
+      <div class="result-hero-time">
+        <span id="resultTimeValue">00.00</span>
+        <span class="result-hero-unit">秒</span>
+      </div>
+
+      <div class="result-metrics">
+        <div class="metric-box">
+          <span class="metric-label">平均每格</span>
+          <span id="resultAvgValue" class="metric-val">0.00s</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">失误次数</span>
+          <span id="resultMistakesValue" class="metric-val">0 次</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">历史最佳</span>
+          <span id="resultBestValue" class="metric-val">--</span>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="modalCloseBtn" class="secondary-btn" type="button">关闭查看</button>
+        <button id="modalPlayAgainBtn" class="primary-btn" type="button">再来一局</button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="app.js"></script>
+</body>
+</html>
